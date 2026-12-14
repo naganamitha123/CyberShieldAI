@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShieldAI | Security Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🛡 CyberShieldAI</h2>
+    <p>AI Security Intelligence</p>
+
+    <button class="menu active" data-target="dashboardPage">📊 Dashboard</button>
+    <button class="menu" data-target="threatPage">🔍 Threat Detection</button>
+    <button class="menu" data-target="riskPage">⚠️ Risk Assessment</button>
+    <button class="menu" data-target="alertsPage">🚨 Security Alerts</button>
+    <button class="menu" data-target="livePage">🌐 Live Network Monitoring</button>
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <h1>Cybersecurity Intelligence Center</h1>
+            <p>AI-powered threat detection and risk prediction</p>
+        </div>
+        <span class="status">● SYSTEM ONLINE</span>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page-section active" id="dashboardPage">
+
+        <h2>Security Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Records</p>
+                <h2 id="total">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Normal Traffic</p>
+                <h2 id="normal">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Suspicious Activity</p>
+                <h2 id="suspicious">--</h2>
+            </div>
+
+            <div class="card danger">
+                <p>Malicious Activity</p>
+                <h2 id="malicious">--</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Threat Distribution</h3>
+            <canvas id="threatChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3>Risk Overview</h3>
+            <p>Average Risk Score: <strong id="averageRisk">--</strong></p>
+            <p>Minimum Risk: <strong id="minimumRisk">--</strong></p>
+            <p>Maximum Risk: <strong id="maximumRisk">--</strong></p>
+        </div>
+
+    </section>
+
+    <!-- THREAT DETECTION -->
+    <section class="page-section panel" id="threatPage">
+
+        <h2>AI Threat Detection</h2>
+        <p>Identify potential threats using the trained Random Forest classifier.</p>
+
+        <form id="predictionForm">
+            <div class="inputs">
+
+                <label>Packet Count
+                    <input type="number" id="packet_count" value="4500" min="0" required>
+                </label>
+
+                <label>Bytes Transferred
+                    <input type="number" id="bytes_transferred" value="300000" min="0" required>
+                </label>
+
+                <label>Connection Duration
+                    <input type="number" id="duration" value="20" min="0.1" step="0.1" required>
+                </label>
+
+                <label>Failed Login Attempts
+                    <input type="number" id="failed_logins" value="15" min="0" required>
+                </label>
+
+                <label>Ports Accessed
+                    <input type="number" id="ports_accessed" value="85" min="0" max="65535" required>
+                </label>
+
+            </div>
+
+            <button type="submit">Analyze Network Activity</button>
+        </form>
+
+        <div id="result" class="result">
+            Waiting for network activity...
+        </div>
+
+    </section>
+
+    <!-- RISK ASSESSMENT -->
+    <section class="page-section panel" id="riskPage">
+
+        <h2>AI Risk Assessment</h2>
+        <p>Estimate the security risk associated with network activity.</p>
+
+        <form id="riskForm">
+            <div class="inputs">
+
+                <label>Packet Count
+                    <input type="number" id="risk_packet_count" value="4500" min="0" required>
+                </label>
+
+                <label>Bytes Transferred
+                    <input type="number" id="risk_bytes_transferred" value="300000" min="0" required>
+                </label>
+
+                <label>Connection Duration
+                    <input type="number" id="risk_duration" value="20" min="0.1" step="0.1" required>
+                </label>
+
+                <label>Failed Login Attempts
+                    <input type="number" id="risk_failed_logins" value="15" min="0" required>
+                </label>
+
+                <label>Ports Accessed
+                    <input type="number" id="risk_ports_accessed" value="85" min="0" max="65535" required>
+                </label>
+
+            </div>
+
+            <button type="submit">Calculate Risk Score</button>
+        </form>
+
+        <div id="riskResult" class="result">
+            Risk assessment results will appear here.
+        </div>
+
+    </section>
+
+    <!-- SECURITY ALERTS -->
+    <section class="page-section panel" id="alertsPage">
+
+        <h2>Security Alert Center</h2>
+        <p>Review detected network activity and its severity.</p>
+
+        <label>Filter by Severity</label>
+
+        <select id="alertFilter">
+            <option value="">All Alerts</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <button id="refreshAlerts">Refresh Alerts</button>
+
+        <div id="alertsList">
+            Loading security alerts...
+        </div>
+
+    </section>
+
+    <!-- LIVE NETWORK MONITORING -->
+    <section class="page-section panel" id="livePage">
+
+        <h2>🌐 Live Network Monitoring</h2>
+
+        <p>Capture and monitor real-time network packet metadata.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Monitoring Status</p>
+                <h2 id="liveStatus">STOPPED</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Packets</p>
+                <h2 id="livePackets">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Data Transferred</p>
+                <h2 id="liveBytes">0 B</h2>
+            </div>
+
+            <div class="card">
+                <p>Ports Accessed</p>
+                <h2 id="livePorts">0</h2>
+            </div>
+
+        </div>
+
+        <button id="startLiveBtn">▶ Start Monitoring</button>
+        <button id="stopLiveBtn">■ Stop Monitoring</button>
+
+        <div class="panel">
+            <h3>Protocol Distribution</h3>
+            <div id="liveProtocols">
+                Waiting for packets...
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Live Captured Packets</h3>
+
+            <div id="livePacketList">
+                No packets captured yet.
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
