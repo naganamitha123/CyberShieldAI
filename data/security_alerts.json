@@ -1,5 +1,50 @@
 [
     {
+        "id": 6,
+        "timestamp": "2026-12-15T08:05:10.236509",
+        "threat": "Malicious",
+        "risk_score": 100,
+        "risk_level": "Critical",
+        "severity": "Critical",
+        "activity": {
+            "packet_count": 4500.0,
+            "bytes_transferred": 300000.0,
+            "duration": 20.0,
+            "failed_logins": 15.0,
+            "ports_accessed": 85.0
+        }
+    },
+    {
+        "id": 5,
+        "timestamp": "2026-12-15T08:05:05.250340",
+        "threat": "Malicious",
+        "risk_score": 100,
+        "risk_level": "Critical",
+        "severity": "Critical",
+        "activity": {
+            "packet_count": 4500.0,
+            "bytes_transferred": 300000.0,
+            "duration": 20.0,
+            "failed_logins": 15.0,
+            "ports_accessed": 85.0
+        }
+    },
+    {
+        "id": 4,
+        "timestamp": "2026-12-15T08:04:48.273497",
+        "threat": "Malicious",
+        "risk_score": 100,
+        "risk_level": "Critical",
+        "severity": "Critical",
+        "activity": {
+            "packet_count": 4500.0,
+            "bytes_transferred": 300000.0,
+            "duration": 20.0,
+            "failed_logins": 15.0,
+            "ports_accessed": 85.0
+        }
+    },
+    {
         "id": 3,
         "timestamp": "2026-12-14T23:07:39.700480",
         "threat": "Malicious",
