@@ -1,3 +1,4 @@
+
 let threatChart = null;
 let liveInterval = null;
 
@@ -50,7 +51,6 @@ const menuButtons = document.querySelectorAll(".menu");
 const pages = document.querySelectorAll(".page-section");
 
 function showPage(pageId) {
-
     pages.forEach(page => page.classList.remove("active"));
     menuButtons.forEach(button => button.classList.remove("active"));
 
@@ -64,6 +64,7 @@ function showPage(pageId) {
 
     if (pageId === "dashboardPage") loadDashboard();
     if (pageId === "alertsPage") loadAlerts();
+
     if (pageId === "livePage") {
         loadLiveData();
         startLivePolling();
@@ -205,6 +206,7 @@ document.getElementById("riskForm").addEventListener("submit", async function(e)
             <p>Risk Level: <strong>${escapeHTML(result.risk_level)}</strong></p>
             <p>Severity: ${escapeHTML(result.severity)}</p>
             <p>Threat: ${escapeHTML(result.threat)}</p>
+
             <h3>Recommendations</h3>
             <ul>${(result.recommendations || []).map(r =>
                 `<li>${escapeHTML(r)}</li>`
@@ -273,6 +275,7 @@ async function startLiveMonitoring() {
         });
 
         document.getElementById("liveStatus").textContent = result.status;
+
         startLivePolling();
         loadLiveData();
 
@@ -295,16 +298,48 @@ async function stopLiveMonitoring() {
     }
 }
 
+// =====================================
+// DISPLAY LIVE ANOMALIES
+// =====================================
+
+function displayAnomalies(anomalies) {
+    const box = document.getElementById("liveAnomalies");
+
+    if (!anomalies || anomalies.length === 0) {
+        box.innerHTML = "<p>No anomalies detected yet.</p>";
+        return;
+    }
+
+    box.innerHTML = anomalies.map(anomaly => `
+        <div class="alert-item">
+            <h3>⚠️ ${escapeHTML(anomaly.type)}</h3>
+            <p><strong>Source IP:</strong> ${escapeHTML(anomaly.source_ip)}</p>
+            <p>${escapeHTML(anomaly.description)}</p>
+            <p><strong>Time:</strong> ${escapeHTML(anomaly.timestamp)}</p>
+        </div>
+    `).join("");
+}
+
+// =====================================
+// FETCH LIVE MONITORING DATA
+// =====================================
+
 async function loadLiveData() {
     try {
         const data = await apiRequest("/live/data");
 
         document.getElementById("liveStatus").textContent = data.status;
-        document.getElementById("livePackets").textContent = data.packet_count;
+
+        document.getElementById("livePackets").textContent =
+            data.packet_count;
+
         document.getElementById("liveBytes").textContent =
             formatBytes(data.bytes_transferred);
-        document.getElementById("livePorts").textContent = data.ports_accessed;
 
+        document.getElementById("livePorts").textContent =
+            data.ports_accessed;
+
+        // Display protocol distribution
         const protocols = data.protocols || {};
 
         document.getElementById("liveProtocols").innerHTML =
@@ -312,6 +347,7 @@ async function loadLiveData() {
                 `<p>${escapeHTML(name)}: <strong>${count}</strong></p>`
             ).join("");
 
+        // Display captured packets
         const packets = data.packets || [];
 
         document.getElementById("livePacketList").innerHTML = packets.length
@@ -345,10 +381,23 @@ async function loadLiveData() {
             `
             : "No packets captured yet.";
 
+        // Display anomaly alerts
+        displayAnomalies(data.anomalies);
+
+        // Show packet capture errors, if any
+        if (data.error) {
+            document.getElementById("liveStatus").textContent = "ERROR";
+            console.error("Packet capture error:", data.error);
+        }
+
     } catch (error) {
         console.error("Live monitoring error:", error);
     }
 }
+
+// =====================================
+// LIVE DATA POLLING
+// =====================================
 
 function startLivePolling() {
     if (liveInterval) return;
@@ -360,6 +409,10 @@ function stopLivePolling() {
     clearInterval(liveInterval);
     liveInterval = null;
 }
+
+// =====================================
+// START / STOP BUTTONS
+// =====================================
 
 document.getElementById("startLiveBtn")
     .addEventListener("click", startLiveMonitoring);

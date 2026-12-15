@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +17,6 @@
 <div class="sidebar">
     <h2>🛡 CyberShieldAI</h2>
     <p>AI Security Intelligence</p>
-
     <button class="menu active" data-target="dashboardPage">📊 Dashboard</button>
     <button class="menu" data-target="threatPage">🔍 Threat Detection</button>
     <button class="menu" data-target="riskPage">⚠️ Risk Assessment</button>
@@ -25,7 +25,6 @@
 </div>
 
 <div class="main">
-
     <header>
         <div>
             <h1>Cybersecurity Intelligence Center</h1>
@@ -162,7 +161,6 @@
         <p>Review detected network activity and its severity.</p>
 
         <label>Filter by Severity</label>
-
         <select id="alertFilter">
             <option value="">All Alerts</option>
             <option value="Critical">Critical</option>
@@ -213,8 +211,23 @@
         <button id="startLiveBtn">▶ Start Monitoring</button>
         <button id="stopLiveBtn">■ Stop Monitoring</button>
 
+        <!-- LIVE ANOMALY DETECTION -->
+        <div class="panel">
+            <h3>⚠️ Live Anomaly Detection</h3>
+
+            <p>
+                Traffic is checked for unusually high packet rates
+                and possible port scanning activity.
+            </p>
+
+            <div id="liveAnomalies">
+                No anomalies detected yet.
+            </div>
+        </div>
+
         <div class="panel">
             <h3>Protocol Distribution</h3>
+
             <div id="liveProtocols">
                 Waiting for packets...
             </div>
